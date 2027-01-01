@@ -8,7 +8,6 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "deploy": "gcloud builds submit",
     "serve:ssr": "node dist/blog/server/server.mjs"
   },
   "private": true,

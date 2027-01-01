@@ -12,8 +12,8 @@ Blog and lifestyle platform for [blog.kevinnorgaard.com](https://blog.kevinnorga
 | CMS | Contentful (REST SDK) |
 | Comments | Disqus (ngx-disqus) |
 | Server | Express 5 |
-| Hosting | Google Cloud Run (us-east1) |
-| CI/CD | Google Cloud Build (Kaniko) |
+| Hosting | Vercel (static files + one SSR function) |
+| CI/CD | Vercel, on push to `main` |
 
 ## Project Structure
 
@@ -60,15 +60,14 @@ npm start
 
 ## Deployment
 
-```bash
-npm run deploy
-```
+Push to `main` and Vercel deploys it. Pull requests get a preview deployment.
 
-This runs `gcloud builds submit`, which builds the Docker image via Kaniko and deploys to the `blog` Cloud Run service in `us-east1`.
+`vercel.json` serves `dist/blog/browser` as static files and sends every other request to `api/index.mjs`, which runs the built Angular SSR server. The build deletes `index.csr.html`, because Vercel would otherwise serve that empty shell as the home page.
 
 ## Key Configuration Notes
 
 - `outputMode: "server"` in `angular.json` enables proper SSR manifest injection for `AngularNodeAppEngine`
-- `NG_ALLOWED_HOSTS` env var in the Dockerfile controls which hostnames are permitted for SSR (SSRF protection)
+- `NG_ALLOWED_HOSTS` env var (set in the Vercel project) controls which hostnames are permitted for SSR (SSRF protection)
+- `NG_TRUST_PROXY_HEADERS` env var (also in the Vercel project) lists the `x-forwarded-*` headers Vercel sets. Without it, Angular skips SSR and returns an empty client-only page
 - Express catch-all route uses `/{*path}` syntax for `path-to-regexp` v8 compatibility
 - Contentful API keys are configured in `contentful.service.ts`
