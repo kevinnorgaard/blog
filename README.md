@@ -68,5 +68,6 @@ Push to `main` and Vercel deploys it. Pull requests get a preview deployment.
 
 - `outputMode: "server"` in `angular.json` enables proper SSR manifest injection for `AngularNodeAppEngine`
 - `NG_ALLOWED_HOSTS` env var (set in the Vercel project) controls which hostnames are permitted for SSR (SSRF protection)
+- `NG_TRUST_PROXY_HEADERS` env var (also in the Vercel project) lists the `x-forwarded-*` headers Vercel sets. Without it, Angular skips SSR and returns an empty client-only page
 - Express catch-all route uses `/{*path}` syntax for `path-to-regexp` v8 compatibility
 - Contentful API keys are configured in `contentful.service.ts`
