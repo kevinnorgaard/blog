@@ -2,4 +2,4 @@
 
 ## Deployment
 
-Deploy with `npm run deploy`.
+Push to `main`. Vercel auto-deploys.
